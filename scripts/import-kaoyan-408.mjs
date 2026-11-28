@@ -231,7 +231,7 @@ function writeSubjectIndex(subject, sourceFiles) {
       const relativeOutput = toPosix(
         path.relative(path.join(knowledgeRoot, subject.destination), output),
       );
-      return `- [${displayName(path.basename(sourceFile))}](${relativeOutput.replace(/\.md$/i, '')})`;
+      return `- [${displayName(path.basename(sourceFile))}](<./${relativeOutput}>)`;
     })
     .join('\n');
   const directoryNote = sourceFiles.length
